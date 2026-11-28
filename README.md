@@ -29,7 +29,8 @@ These lines are generated from `docs/FACTS.json`, which is generated from run fi
 - **End to end, on the real platform:** an Apify schedule knocked the home Sprite, which woke a receipt Sprite; it read a live Target price, matched the listing with Pinecone, wrote a checkpointed evidence file, and AgentMail delivered the claim to the owner's inbox. A settled receipt's Sprite was then retired with its bill recorded, and the next receipt was born.
 
 <!-- FACTS:START -->
-- **Original 24-item watch:** 4 runs over 20 hours across 24 items; 0 changed price since Nov 26, because Black Friday prices went live on Nov 22, before the watch began. It keeps running through Monday.
+- **Deal of the Day (Target's own price drops, not ours):** 15 items read before and after their deal; 0 went lower, $0.00 owed per unit in total to a buyer at the before price, median n/a.
+- **Original 24-item watch:** 7 runs over 44 hours across 24 items; 1 changed price since Nov 26 (Black Friday prices went live on Nov 22, before the watch began). It keeps running through Monday.
 - **Early study (real public data):** 24 items read, 0.0% cheaper than the listed price at the time.
 - **Same-item decision at tau 0.9:** 0 wrong claims of 7 on the curated test split (0.0%), 46.2% missed, asked a person on 53.3% of lines.
 - **Hard ranking set:** 61 receipt lines, each against 137 real listings; Pinecone rerank first place 91.8% (top three 96.7%), word overlap 90.2% (96.7%). 39 more lines were not ranked because Pinecone's monthly free rerank limit ran out; they are listed by id on /proof.

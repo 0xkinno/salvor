@@ -8,20 +8,27 @@
     "median_owed_cents": null,
     "misses": []
   },
-  "dotd": null,
+  "dotd": {
+    "items_read_before_and_after": 15,
+    "items_lower": 0,
+    "owed_per_unit_total_cents": 0,
+    "median_owed_cents": null,
+    "largest_drop": null,
+    "last_read_at": "2026-11-28T12:00:13.268Z"
+  },
   "p2": {
-    "runs_completed": 4,
-    "runs_total": 5,
+    "runs_completed": 7,
+    "runs_total": 8,
     "items_watched": 24,
-    "items_changed": 0,
+    "items_changed": 1,
     "items_cheaper_now": 0,
     "owed_total_cents": 0,
     "median_owed_cents": null,
     "largest_drop": null,
     "drops_seen": 0,
     "first_run_at": "2026-11-26T15:55:40.206Z",
-    "last_run_at": "2026-11-27T12:05:26.769Z",
-    "hours_watched": 20
+    "last_run_at": "2026-11-28T12:03:07.768Z",
+    "hours_watched": 44
   },
   "p3": {
     "hard": {
@@ -205,22 +212,22 @@
   ],
   "hero": null,
   "sources": {
-    "dotd.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dotd.jsonl": "3eda28b389e60e834f7e789f81abd07aa7465c7258f3c2e18a036a28937c4fcf",
     "memory.jsonl": "b84132e8ec3451a4742ef22b69cf48b5179812e797300a4c13e518a622e5278a",
     "ollama.jsonl": "8111ee9699d4d147664dbace68da8369ce7270a51235c0f16e1e0bf3ef4d74e0",
-    "p1.jsonl": "762385787495b87d25ecf11e76ceb058cc2a7c9299400ff8842258afd7d5a50f",
-    "p2.jsonl": "b77c7fe6f0b8295688bbd9d386b05aa1d1a93f4e30dc8d8a016961aaa431afde",
+    "p1.jsonl": "fef0b1746a81c479d7c04bf55d4027218ad864743bd255aeed290f550cb539f3",
+    "p2.jsonl": "75c4228cd2e925e603bdd12c2894ccd33c0af628640d0e51cec36795f5162860",
     "p3.jsonl": "e8546638db520d5ae3f4b6433716cda41326ff695be3de6362a6a9454cf83ed3",
     "p3b.jsonl": "6e61d50ecc46c47905e7a6e685baa9a00f03733780a9932e1bd4fb3d5b83fa75",
     "p3c.jsonl": "7b79a911fd39a270cb2fb736de4c6ee3e52eefbebc695640d2efb314fccd616b",
     "p4.jsonl": "5b68ebba46e24f8479e77837a9f4ab560af64f7fc33b4a2d47fe7c2fc43c5ef9",
     "p5.jsonl": "611323a89503afc213d6a8f17706915e5836fed2865f0c29284271d10f87beb7",
-    "watch.jsonl": "8c71278822ebc4bca59ef9115e8d53511e9ea4d571c201910667735ca7443fb4"
+    "watch.jsonl": "5f55acf0b9211d35738f1f6bf967911ec6a811df55a1285ba31237e7e2ced121"
   },
   "n_items": 24,
   "owed_total_cents": 0,
   "share_cheaper": 0,
   "cost_per_receipt_usd": 0.000004990337431990071,
   "wrong_claim_rate": 0,
-  "generated_at": "2026-11-27T19:14:16.116Z"
+  "generated_at": "2026-11-28T14:35:56.196Z"
 }
