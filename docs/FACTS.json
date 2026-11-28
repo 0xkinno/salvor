@@ -175,6 +175,13 @@
       "pass": true
     },
     {
+      "id": "c-box-hands",
+      "name": "eyes Sprite calls box-hands",
+      "expected": "403 denied, or connector not granted",
+      "observed": "{\"error\":\"connector \\\"box-hands\\\" is not granted to this Sprite\"}",
+      "pass": true
+    },
+    {
       "id": "d-www.target.com",
       "name": "eyes Sprite fetches www.target.com",
       "expected": "cannot reach (DNS refused)",
@@ -221,7 +228,7 @@
     "p3b.jsonl": "6e61d50ecc46c47905e7a6e685baa9a00f03733780a9932e1bd4fb3d5b83fa75",
     "p3c.jsonl": "7b79a911fd39a270cb2fb736de4c6ee3e52eefbebc695640d2efb314fccd616b",
     "p4.jsonl": "5b68ebba46e24f8479e77837a9f4ab560af64f7fc33b4a2d47fe7c2fc43c5ef9",
-    "p5.jsonl": "611323a89503afc213d6a8f17706915e5836fed2865f0c29284271d10f87beb7",
+    "p5.jsonl": "e08bb00e9cdb0ac000a22f6073796b3fb8ee3393c4b154408da6a4563f46c9ca",
     "watch.jsonl": "5f55acf0b9211d35738f1f6bf967911ec6a811df55a1285ba31237e7e2ced121"
   },
   "n_items": 24,
@@ -229,5 +236,5 @@
   "share_cheaper": 0,
   "cost_per_receipt_usd": 0.000004990337431990071,
   "wrong_claim_rate": 0,
-  "generated_at": "2026-11-28T14:35:56.196Z"
+  "generated_at": "2026-11-28T15:08:37.863Z"
 }

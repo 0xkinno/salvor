@@ -31,7 +31,7 @@ function BlackFridayBand() {
 }
 
 const EXAMPLE = { item: "Air fryer, 6 quart", paid: 12999, now: 7999, owed: 5000, date: "Nov 9" };
-const PARTNERS = ["Fly.io Sprites", "Apify", "Pinecone", "AgentMail"];
+const PARTNERS = ["Fly.io Sprites", "Apify", "Pinecone", "AgentMail", "Box"];
 
 function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion();
@@ -174,6 +174,7 @@ export default function Landing() {
                 ["Apify", "Reads store pages in its own cloud, and its schedule is the clock that wakes everything.", "No readings and nothing ever wakes."],
                 ["Pinecone", "Ranks the right listing for a cryptic receipt line (embed and rerank). Its score is the evidence behind every match.", "Receipt lines never find their page."],
                 ["AgentMail", "The human loop: forwarded orders in, questions and claims out, replies read as answers.", "No way in for an order and no way to ask or deliver."],
+                ["Box", "Files each approved claim packet in the owner's Box. Only the home Sprite holds the grant.", "The packet is emailed but not filed."],
               ].map(([a, b, c]) => (<tr key={a}><td className="whitespace-nowrap font-display text-[19px]">{a}</td><td>{b}</td><td className="text-muted">{c}</td></tr>))}
             </tbody>
           </table></div></GlowCard></Reveal>

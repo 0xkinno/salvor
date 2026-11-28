@@ -24,6 +24,7 @@ async function selftest() {
   for (const [name, method, path] of [
     ["mail-hands", "GET", "/v0/auth/me"],
     ["sprites-api-hands", "GET", "/v1/sprites"],
+    ["box-hands", "GET", "/2.0/users/me"],
   ] as const) {
     try { const r = await call(name, method, path); results[name] = { status: r.status, body: (await r.text()).slice(0, 120) }; }
     catch (e) { results[name] = { error: String((e as Error).message).slice(0, 160) }; }

@@ -5,6 +5,8 @@ import { db, event } from "./db.ts";
 import { packetOf } from "./ledger.ts";
 import { chatScript, renderHtml } from "./claims.ts";
 import * as mail from "../connectors/mail.ts";
+import * as box from "../connectors/box.ts";
+import { renderPdf } from "./claims.ts";
 import { fmt } from "../policy/money.ts";
 
 const appUrl = () => (process.env.SALVOR_URL ?? "").replace(/\/$/, "");
@@ -58,12 +60,28 @@ export async function notifyAsk(askId: string) {
 }
 
 // After approval: the full claim goes to the owner's own address, with the three line script.
+// The claim packet is filed in the owner's Box (Salvor/Claims/<id>). Only slv-home holds the Box grant.
+// If the connection is not granted, or Box refuses, the claim goes out without a Box link and the reason is recorded.
+async function fileInBox(claimId: string, p: NonNullable<ReturnType<typeof packetOf>>, digest: string, link: string): Promise<string | null> {
+  try {
+    const folder = await box.ensurePath(["Salvor", "Claims", claimId]);
+    await box.upload(folder, `claim-${claimId}.pdf`, renderPdf(p, null, digest), "application/pdf", `Salvor claim ${claimId}, digest ${digest.slice(0, 12)}`);
+    await box.upload(folder, `claim-${claimId}.html`, new TextEncoder().encode(renderHtml(p, null, digest)), "text/html", "The claim as the store sees it");
+    // The gateway does not forward sharing changes (Box page: "sharing changes ... are not forwarded"), so there is no public
+    // link. The packet is in the owner's own Box; the email names the folder.
+    db().prepare("UPDATE claims SET box_folder_id=? WHERE id=?").run(folder, claimId);
+    event("box_filed", { claim: claimId, folder });
+    return `Box folder Salvor / Claims / ${claimId}`;
+  } catch (e) { event("box_skipped", { claim: claimId, why: String((e as Error).message).slice(0, 140) }); return null; }
+}
+
 export async function sendClaim(claimId: string): Promise<Sent> {
   const claim = db().prepare("SELECT * FROM claims WHERE id=?").get(claimId) as any;
   const p = packetOf(claimId)!;
   const link = `${appUrl()}/claims/${claimId}`;
+  const boxLink = await fileInBox(claimId, p, claim.digest, link);
   const script = chatScript(p, link);
-  const r = await sendToOwner(`Price match request ${claimId}: ${p.item}`, p.words + "\n\n" + script.join("\n") + `\n\nClaim page: ${link}`, renderHtml(p, link, claim.digest));
+  const r = await sendToOwner(`Price match request ${claimId}: ${p.item}`, p.words + "\n\n" + script.join("\n") + `\n\nClaim page: ${link}` + (boxLink ? `\nFiled in your ${boxLink}` : ""), renderHtml(p, null, claim.digest));
   if (r.ok) {
     db().prepare("UPDATE claims SET sent_at=?, channel='email' WHERE id=?").run(new Date().toISOString(), claimId);
     event("claim_sent", { claim: claimId, channel: "email" });

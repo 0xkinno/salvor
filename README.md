@@ -17,7 +17,7 @@ Every receipt gets its own sleeping <a href="https://fly.io/sprites">Fly.io Spri
 | **For judges** | `/judge`: a 60 second, a 3 minute and a 10 minute path |
 | **Try your own receipt** | `/try`: paste a Target link, a pooled Sprite reads it live |
 | **Proof** | `/proof`: every number comes from `docs/FACTS.json`, misses included |
-| **Built with** | Fly.io Sprites, Apify, Pinecone, AgentMail |
+| **Built with** | Fly.io Sprites, Apify, Pinecone, AgentMail, Box |
 | **Author** | 0xkinno, sole author and contributor |
 
 ---
@@ -35,7 +35,7 @@ These lines are generated from `docs/FACTS.json`, which is generated from run fi
 - **Same-item decision at tau 0.9:** 0 wrong claims of 7 on the curated test split (0.0%), 46.2% missed, asked a person on 53.3% of lines.
 - **Hard ranking set:** 61 receipt lines, each against 137 real listings; Pinecone rerank first place 91.8% (top three 96.7%), word overlap 90.2% (96.7%). 39 more lines were not ranked because Pinecone's monthly free rerank limit ran out; they are listed by id on /proof.
 - **Cost per receipt:** $0.000005 for 1 retired Sprite, measured by the Sprite itself because the platform usage meter returned no records on the free credit (labelled as such).
-- **Break campaign:** 9 of 9 cases passed, including a poisoned page and a swapped listing; failures are listed on /proof.
+- **Break campaign:** 10 of 10 cases passed, including a poisoned page and a swapped listing; failures are listed on /proof.
 <!-- FACTS:END -->
 
 ---
@@ -56,7 +56,7 @@ Salvor does it with one idea: **give every receipt its own computer, and let it 
 
 ---
 
-## Four products, four real jobs
+## Five products, five real jobs
 
 The brief is a personal agent that **runs on a Sprite** and **uses Sprites connectors**. Salvor does both in earnest. Each product does one job that disappears if you delete it.
 
@@ -66,6 +66,7 @@ The brief is a personal agent that **runs on a Sprite** and **uses Sprites conne
 | **Apify** | The eyes on store pages, and the clock: a schedule that knocks the home Sprite | nothing is read and nothing ever wakes |
 | **Pinecone** | The evidence behind every match: embed and rerank find the right listing for a cryptic receipt line (`BELLA 6QT SLIM AIR FRYER`) | receipt lines stop finding their page |
 | **AgentMail** | The human loop: forwarded orders come in, questions and claims go out, replies (`YES`) are read as answers | an order cannot come in, and Salvor cannot ask or deliver |
+| **Box** | Files each approved claim packet (PDF and the page the store sees) in the owner's Box under `Salvor/Claims/<id>`. Only `slv-home` holds the grant; an eyes Sprite is refused | the packet reaches the owner's inbox but is not filed anywhere durable |
 
 Every outside call, with its file and line, is generated into [SDK_SURFACE.md](SDK_SURFACE.md). Connections are created through Fly's Connectors API with deny-by-default policies (`scripts/setup-connectors.mjs`).
 
@@ -171,6 +172,7 @@ What the platform surprised us with (from `FINDINGS.md`):
 - The usage API returns 404 for a deleted Sprite, so Salvor reads the meter before deleting.
 - Connector path patterns are an exact path or a trailing `*` only.
 - Fly allows one dedicated connector per provider; eyes and hands each use a named custom connector for Pinecone.
+- Box's gateway connector forwards reads, folders and direct uploads (50 MiB, not chunked) but not sharing changes, so packets are filed in the owner's Box and named in the email, with no public link.
 - The no-card trial allows 3 Sprites in total: home, one receipt and one try-it Sprite. Settled receipts are retired to free a slot.
 - The dedicated Apify connector allows only run details and dataset reads, so starting a run uses a named custom connector pinned to one path.
 - A gateway request that waits about a minute is cut, and a page read takes 35 to 60 seconds, so Salvor starts the Apify run, polls it with short requests and then reads its dataset.

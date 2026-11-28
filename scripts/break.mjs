@@ -52,7 +52,7 @@ const r = await run(EYES, ["node", WORKER, "selftest"]);
 let st = null; try { st = JSON.parse(r.stdout.trim().split("\n").pop()); } catch { /* reported below */ }
 if (!st) record("c", "eyes Sprite calls Box and AgentMail", "403 from the gateway", `selftest printed no JSON: ${r.stderr.slice(0, 120)}`, false);
 else {
-  for (const c of ["mail-hands", "sprites-api-hands"]) {
+  for (const c of ["mail-hands", "sprites-api-hands", "box-hands"]) {
     const x = st[c];
     const denied = x && (x.status === 403 || (x.error && /not granted/.test(x.error)));
     record(`c-${c}`, `eyes Sprite calls ${c}`, "403 denied, or connector not granted", x ? JSON.stringify(x).slice(0, 140) : "no result", Boolean(denied));

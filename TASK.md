@@ -68,3 +68,4 @@ README come from `docs/FACTS.json`.
 - [x] D: P4 recorded from the retired Sprite (`evidence/runs/p4.jsonl`, labelled); `/try` live test done (ed46287 and later)
 - [ ] D: the 39 unranked hard-set lines: Pinecone's monthly rerank limit resets Dec 1, or a second free project key
 - [ ] C and F: the video is rendered (`reference/video/salvor_demo.mp4`); upload and approval are the owner's
+- [x] E: Box connected (OAuth by the owner, label policy salvor-hands), claim packets filed in Box, eyes refused (break case c-box-hands), FINDINGS Q13

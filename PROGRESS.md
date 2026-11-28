@@ -50,5 +50,8 @@ Dated, honest log. Things that could not be done, and why, are written here with
 | Item | Needs |
 |---|---|
 | Reply YES to the question email (ask a-0bbf5966) | the owner; it confirms the item, writes the memory vector, and lets the claim form |
-| Box login (optional) | the owner's own Box OAuth; no Box code is active without it |
 | Video, posts, submission form | the owner's approval |
+
+## 2026-11-28: Box
+
+- Box is connected and used: approved claim packets are uploaded to the owner's Box. Sharing links are not available through the gateway. An eyes Sprite is refused.

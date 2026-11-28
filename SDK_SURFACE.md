@@ -13,7 +13,7 @@ Connection: `apify-eyes`
 
 | Method | Path | Where |
 |---|---|---|
-| POST | `/v2/acts/:x/run-sync-get-dataset-items?timeout=:x&clean=true` | `src/connectors/apify.ts:16` |
+| POST | `/v2/acts/:x/runs?timeout=:x&memory=2048` | `src/connectors/apify.ts:18` |
 
 ## Pinecone
 
@@ -43,25 +43,25 @@ Connection: `sprites-api-hands`
 
 | Method | Path | Where |
 |---|---|---|
-| POST | `/v1/sprites` | `src/connectors/sprites.ts:42` |
-| GET | `/v1/sprites/:x` | `src/connectors/sprites.ts:47` |
-| GET | `/v1/sprites` | `src/connectors/sprites.ts:51` |
-| DELETE | `/v1/sprites/:x` | `src/connectors/sprites.ts:58` |
-| POST | `/v1/sprites/:x/policy/network` | `src/connectors/sprites.ts:77` |
-| GET | `/v1/sprites/:x/policy/network` | `src/connectors/sprites.ts:80` |
-| PUT | `/v1/sprites/:x/fs/write?:x` | `src/connectors/sprites.ts:86` |
-| GET | `/v1/sprites/:x/fs/read?path=:x` | `src/connectors/sprites.ts:89` |
-| POST | `/v1/sprites/:x/exec?:x` | `src/connectors/sprites.ts:124` |
-| POST | `/v1/sprites/:x/checkpoint` | `src/connectors/sprites.ts:136` |
-| GET | `/v1/sprites/:x/checkpoints` | `src/connectors/sprites.ts:142` |
-| POST | `/v1/sprites/:x/checkpoints/:x/restore` | `src/connectors/sprites.ts:146` |
-| GET | `/v1/usage/:x?:x` | `src/connectors/sprites.ts:154` |
+| POST | `/v1/sprites` | `src/connectors/sprites.ts:43` |
+| GET | `/v1/sprites/:x` | `src/connectors/sprites.ts:48` |
+| GET | `/v1/sprites` | `src/connectors/sprites.ts:52` |
+| DELETE | `/v1/sprites/:x` | `src/connectors/sprites.ts:59` |
+| POST | `/v1/sprites/:x/policy/network` | `src/connectors/sprites.ts:78` |
+| GET | `/v1/sprites/:x/policy/network` | `src/connectors/sprites.ts:81` |
+| PUT | `/v1/sprites/:x/fs/write?:x` | `src/connectors/sprites.ts:87` |
+| GET | `/v1/sprites/:x/fs/read?path=:x` | `src/connectors/sprites.ts:90` |
+| POST | `/v1/sprites/:x/exec?:x` | `src/connectors/sprites.ts:125` |
+| POST | `/v1/sprites/:x/checkpoint` | `src/connectors/sprites.ts:137` |
+| GET | `/v1/sprites/:x/checkpoints` | `src/connectors/sprites.ts:143` |
+| POST | `/v1/sprites/:x/checkpoints/:x/restore` | `src/connectors/sprites.ts:147` |
+| GET | `/v1/usage/:x?:x` | `src/connectors/sprites.ts:155` |
 
 ## Inside a Sprite (platform surfaces, not network calls)
 
 | Where | Line |
 |---|---|
 | `src/receipt/evidence.ts:27` | const raw = execFileSync("sprite-env", ["checkpoints", "create", "--comment", comment.slice(0, 200)], { encodi |
-| `src/receipt/worker.ts:39` | try { policy = JSON.parse(readFileSync("/.sprite/policy/network.json", "utf8")); } catch (e) { policy = { unre |
-| `src/receipt/worker.ts:42` | try { writeFileSync("/.sprite/policy/network.json", "{}"); results.policy_writable = true; } catch { results.p |
-| `src/receipt/worker.ts:51` | try { labels = execFileSync("sprite-env", ["info"], { encoding: "utf8", timeout: 8000 }).slice(0, 400); } catc |
+| `src/receipt/worker.ts:40` | try { policy = JSON.parse(readFileSync("/.sprite/policy/network.json", "utf8")); } catch (e) { policy = { unre |
+| `src/receipt/worker.ts:43` | try { writeFileSync("/.sprite/policy/network.json", "{}"); results.policy_writable = true; } catch { results.p |
+| `src/receipt/worker.ts:52` | try { labels = execFileSync("sprite-env", ["info"], { encoding: "utf8", timeout: 8000 }).slice(0, 400); } catc |
