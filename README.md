@@ -14,6 +14,8 @@ Every receipt gets its own sleeping <a href="https://fly.io/sprites">Fly.io Spri
 | | |
 |---|---|
 | **Live** | https://slv-home-b6y6f.sprites.app (no login) |
+| **Demo video** | https://youtu.be/VpqdM9BxNhw (2 minutes 52) |
+| **Launch post** | https://x.com/0xkiddok/status/2126929067530150347 |
 | **For judges** | `/judge`: a 60 second, a 3 minute and a 10 minute path |
 | **Try your own receipt** | `/try`: paste a Target link, a pooled Sprite reads it live |
 | **Proof** | `/proof`: every number comes from `docs/FACTS.json`, misses included |

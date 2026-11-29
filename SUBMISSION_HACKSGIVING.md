@@ -9,7 +9,8 @@ Nothing here is submitted or posted until the owner approves (plan rule 3). Dead
 | Field | Value |
 |---|---|
 | Link to code | https://github.com/0xkinno/salvor (public; set when the repository exists) |
-| Link to demo | https://slv-home-b6y6f.sprites.app, plus the video link. Both go in the description |
+| Link to demo | https://slv-home-b6y6f.sprites.app and the video https://youtu.be/VpqdM9BxNhw. Submitted by the owner on Nov 28 to 29 |
+| Launch post | https://x.com/0xkiddok/status/2126929067530150347 |
 | One or two sentences | Salvor gives every receipt its own sleeping Fly Sprite. It wakes when Apify sees the price fall, matches the listing with Pinecone, and emails you the claim through AgentMail. |
 
 Replace the last sentence with the generated numbers from `docs/FACTS.json` once they exist.
